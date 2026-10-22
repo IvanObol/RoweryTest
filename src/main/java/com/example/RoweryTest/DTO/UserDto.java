@@ -1,4 +1,4 @@
-package com.example.RoweryTest.DTO;
+package com.example.rowerytest.dto;
 
 import lombok.Data;
 

@@ -1,8 +1,16 @@
-package com.example.RoweryTest.Repository;
+package com.example.rowerytest.repository;
 
-import com.example.RoweryTest.Modele.RoweryModel;
-import org.springframework.data.repository.CrudRepository;
+import com.example.rowerytest.model.Rowery;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface RoweryRepository extends CrudRepository<RoweryModel, Long> {
+import java.util.Optional;
 
+public interface RoweryRepository extends JpaRepository<Rowery, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select i from Rowery i where i.id = :id")
+    Optional<Rowery> findForUpdate(@Param("id") long id);
 }

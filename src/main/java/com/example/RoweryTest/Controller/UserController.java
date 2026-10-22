@@ -1,11 +1,10 @@
-package com.example.RoweryTest.Controller;
+package com.example.rowerytest.controller;
 
-import com.example.RoweryTest.DTO.UserDto;
-import com.example.RoweryTest.Mapper.UserMapper;
-import com.example.RoweryTest.Modele.ModelUser;
-import com.example.RoweryTest.Service.UserService;
+import com.example.rowerytest.dto.UserDto;
+import com.example.rowerytest.mapper.UserMapper;
+import com.example.rowerytest.model.User;
+import com.example.rowerytest.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.Banner;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,9 +22,9 @@ public class UserController {
 
     @GetMapping
     public List<UserDto> getAllUsers(){
-        List<ModelUser> modelUsers = userService.getAllUsers();
+        List<User> users = userService.getAllUsers();
         List<UserDto> userDtos = new ArrayList<>();
-        for (ModelUser user : modelUsers) {
+        for (User user : users) {
             userDtos.add(userMapper.toDto(user));
         }
         return userDtos;

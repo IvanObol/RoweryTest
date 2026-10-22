@@ -1,20 +1,18 @@
-package com.example.RoweryTest.Mapper;
+package com.example.rowerytest.mapper;
 
-import com.example.RoweryTest.DTO.RoweryDto;
-import com.example.RoweryTest.Modele.RoweryModel;
+import com.example.rowerytest.dto.RoweryDto;
+import com.example.rowerytest.model.Rowery;
 import org.springframework.stereotype.Component;
 
 @Component
 public class RoweryMapper {
-    public RoweryDto toDto(RoweryModel roweryModel){
+    public RoweryDto toDto(Rowery rowery){
         RoweryDto roweryDto = new RoweryDto();
-        roweryDto.setId(roweryModel.getId());
-        roweryDto.setBikeStatus(roweryModel.getBikeStatus());
-        roweryDto.setCurrentPrice(roweryModel.getCurrentPrice());
-        roweryDto.setPricePerHour(roweryModel.getPricePerHour());
-        roweryDto.setStartTime(roweryModel.getStartTime());
-        roweryDto.setEndTime(roweryModel.getEndTime());
-        roweryDto.setOwner(roweryModel.getOwner());
+        roweryDto.setId(rowery.getId());
+        roweryDto.setBikeStatus(rowery.getBikeStatus());
+        roweryDto.setOwner(rowery.getOwner());
+        roweryDto.setTypRowerow(rowery.getTypRowerow());
+        roweryDto.setPricePerHour(rowery.getPricePerHour());
         return roweryDto;
     }
 }

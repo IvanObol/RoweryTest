@@ -1,9 +1,9 @@
-package com.example.RoweryTest.Controller;
+package com.example.rowerytest.controller;
 
-import com.example.RoweryTest.DTO.RoweryDto;
-import com.example.RoweryTest.Mapper.RoweryMapper;
-import com.example.RoweryTest.Modele.RoweryModel;
-import com.example.RoweryTest.Service.WynajemService;
+import com.example.rowerytest.dto.RoweryDto;
+import com.example.rowerytest.mapper.RoweryMapper;
+import com.example.rowerytest.model.Rowery;
+import com.example.rowerytest.service.RoweryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,15 +17,15 @@ import java.util.List;
 @RequestMapping("/rowery")
 
 public class RoweryController {
-    private final WynajemService wynajemService;
-    private final RoweryMapper roveryMapper;
+    private final RoweryService roweryService;
+    private final RoweryMapper roweryMapper;
 
     @GetMapping
     public List<RoweryDto> getAllRowery() {
-        List<RoweryModel> roweryModels = new ArrayList<>();
+        List<Rowery> roweries = roweryService.getAllRowery();
         List<RoweryDto> roweryDtos = new ArrayList<>();
-        for(RoweryModel rowery: roweryModels) {
-            roweryDtos.add(roveryMapper.toDto(rowery));
+        for(Rowery rowery: roweries) {
+            roweryDtos.add(roweryMapper.toDto(rowery));
         }
         return roweryDtos;
     }

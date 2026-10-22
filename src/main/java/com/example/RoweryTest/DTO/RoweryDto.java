@@ -1,8 +1,8 @@
-package com.example.RoweryTest.DTO;
+package com.example.rowerytest.dto;
 
-import com.example.RoweryTest.Modele.BikeStatus;
-import com.example.RoweryTest.Modele.ModelUser;
-import com.example.RoweryTest.Modele.TypRowerow;
+import com.example.rowerytest.model.BikeStatus;
+import com.example.rowerytest.model.User;
+import com.example.rowerytest.model.TypRowerow;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -11,11 +11,8 @@ import java.time.LocalDateTime;
 
 public class RoweryDto {
     private BigDecimal pricePerHour;
-    private BigDecimal currentPrice;
-    private LocalDateTime StartTime;
-    private LocalDateTime EndTime;
     private BikeStatus bikeStatus;
-    private ModelUser owner;
+    private User owner;
     private TypRowerow typRowerow;
     private Long id;
 }

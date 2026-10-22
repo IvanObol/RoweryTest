@@ -1,11 +1,9 @@
-package com.example.RoweryTest.Service;
+package com.example.rowerytest.service;
 
-import com.example.RoweryTest.DTO.UserDto;
-import com.example.RoweryTest.Modele.ModelUser;
-import com.example.RoweryTest.Repository.UserRepository;
+import com.example.rowerytest.model.User;
+import com.example.rowerytest.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.Banner;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,11 +15,11 @@ import java.util.List;
 public class UserService {
     private final UserRepository userRepository;
 
-    public List<ModelUser> getAllUsers() {
-        return (List<ModelUser>) userRepository.findAll();
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
     }
 
-    public ModelUser addUser(ModelUser modelUser) {
-        return userRepository.save(modelUser);
+    public User addUser(User user) {
+        return userRepository.save(user);
     }
 }

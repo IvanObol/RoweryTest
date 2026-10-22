@@ -1,4 +1,4 @@
-package com.example.RoweryTest;
+package com.example.rowerytest;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,13 +1,8 @@
-package com.example.RoweryTest.Repository;
+package com.example.rowerytest.repository;
 
-import com.example.RoweryTest.Modele.ModelUser;
-import org.springframework.data.repository.CrudRepository;
+import com.example.rowerytest.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
-
-public interface UserRepository extends CrudRepository<ModelUser, Long> {
-    Optional<ModelUser> findUserByUsernameEqualsIgnoreCase(String username);
-    Optional<ModelUser> findUserByEmailEqualsIgnoreCase (String email);
-    Optional<ModelUser> findUserByUserNumberEqualsIgnoreCase(String userNumber);
-
+public interface UserRepository extends JpaRepository<User, Long> {
+    boolean existsByEmail(String email);
 }
