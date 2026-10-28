@@ -6,15 +6,17 @@ import com.example.rowerytest.model.Rowery;
 import com.example.rowerytest.service.RoweryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/rowery")
+@RequestMapping("/api/rowery")
 
 public class RoweryController {
     private final RoweryService roweryService;
@@ -28,6 +30,12 @@ public class RoweryController {
             roweryDtos.add(roweryMapper.toDto(rowery));
         }
         return roweryDtos;
+    }
+
+    @GetMapping("/{id}")
+    public RoweryDto getRoweryById(@PathVariable long id) {
+        Rowery rowery = roweryService.find(id);
+        return roweryMapper.toDto(rowery);
     }
 
 }

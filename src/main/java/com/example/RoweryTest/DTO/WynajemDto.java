@@ -8,7 +8,10 @@ import java.time.LocalDateTime;
 @Data
 public class WynajemDto {
     private BigDecimal pricePerHour;
-    private BigDecimal currentPrice;
+    private BigDecimal totalPrice;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    private Long id;
+    private Long roweryId;
+    private Long renterId;
 }

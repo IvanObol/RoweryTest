@@ -10,10 +10,13 @@ public class WynajemMapper {
     public WynajemDto toDto(Wynajem wynajem) {
         WynajemDto wynajemDto = new WynajemDto();
 
-     wynajemDto.setCurrentPrice(wynajem.getCurrentPrice());
+     wynajemDto.setTotalPrice(wynajem.getTotalPrice());
      wynajemDto.setPricePerHour(wynajem.getPricePerHour());
      wynajemDto.setStartTime(wynajem.getStartTime());
      wynajemDto.setEndTime(wynajem.getEndTime());
+     wynajemDto.setId(wynajem.getId());
+     wynajemDto.setRenterId(wynajem.getRenter().getId());
+     wynajemDto.setRoweryId(wynajem.getRowery().getId());
      return wynajemDto;
 }
 }
