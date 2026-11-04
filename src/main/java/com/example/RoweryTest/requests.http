@@ -1,0 +1,26 @@
+### Посмотреть велосипеды
+GET http://localhost:8080/api/rowery
+
+### Посмотреть пользователей
+GET http://localhost:8080/api/user
+
+### Начать аренду
+POST http://localhost:8080/api/wynajem
+Content-Type: application/json
+
+
+{
+  "roweryId": 3,
+  "renterId": 1
+}
+
+### Завершить аренду
+POST http://localhost:8080/api/wynajem/1/finish
+### Завершить аренду
+POST http://localhost:8080/api/wynajem/2/finish
+### Завершить аренду
+POST http://localhost:8080/api/wynajem/3/finish
+### Доступные велосипеды
+GET http://localhost:8080/api/rowery/available
+### Арендованные велосипеды
+GET http://localhost:8080/api/rowery/rented

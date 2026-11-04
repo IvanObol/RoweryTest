@@ -38,4 +38,37 @@ public class RoweryController {
         return roweryMapper.toDto(rowery);
     }
 
+    @GetMapping("/available")
+    public List<RoweryDto> getAvailableRowery() {
+        List<Rowery> bikes = roweryService.getAvailableStatus();
+        List<RoweryDto> roweryDtos = new ArrayList<>();
+
+        for(Rowery rowery: bikes) {
+            roweryDtos.add(roweryMapper.toDto(rowery));
+        }
+        return roweryDtos;
+    }
+
+    @GetMapping("/rented")
+    public List<RoweryDto> getRentedRowery() {
+        List<Rowery> bikes = roweryService.getRentedStatus();
+        List<RoweryDto> roweryDtos = new ArrayList<>();
+
+        for(Rowery rowery: bikes) {
+            roweryDtos.add(roweryMapper.toDto(rowery));
+        }
+        return roweryDtos;
+    }
+
+    @GetMapping("/broken")
+    public List<RoweryDto> getBrokenRowery() {
+        List<Rowery> bikes = roweryService.getBrokenStatus();
+        List<RoweryDto> roweryDtos = new ArrayList<>();
+
+        for(Rowery rowery: bikes) {
+            roweryDtos.add(roweryMapper.toDto(rowery));
+        }
+        return roweryDtos;
+    }
+
 }

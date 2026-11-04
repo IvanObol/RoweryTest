@@ -2,6 +2,7 @@ package com.example.rowerytest.service;
 
 import com.example.rowerytest.exception.MissingRecordException;
 import com.example.rowerytest.mapper.RoweryMapper;
+import com.example.rowerytest.model.BikeStatus;
 import com.example.rowerytest.model.Rowery;
 import com.example.rowerytest.repository.RoweryRepository;
 import jakarta.transaction.Transactional;
@@ -29,6 +30,17 @@ public class RoweryService {
         Rowery rowery = roweryRepository.findById(id)
                 .orElseThrow(() -> new MissingRecordException("Rower not found: " + id));
         return rowery;
+    }
+    public List<Rowery> getAvailableStatus() {
+        return roweryRepository.findAllByBikeStatus(BikeStatus.AVAILABLE);
+    }
+
+    public List<Rowery> getRentedStatus() {
+        return roweryRepository.findAllByBikeStatus(BikeStatus.RENTED);
+    }
+
+    public List<Rowery> getBrokenStatus() {
+        return roweryRepository.findAllByBikeStatus(BikeStatus.BROKEN);
     }
 }
 

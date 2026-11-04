@@ -3,6 +3,7 @@ package com.example.rowerytest.service;
 import com.example.rowerytest.dto.StartWynajemRequest;
 import com.example.rowerytest.dto.WynajemDto;
 import com.example.rowerytest.exception.MissingRecordException;
+import com.example.rowerytest.exception.RentalConflictException;
 import com.example.rowerytest.mapper.WynajemMapper;
 import com.example.rowerytest.model.BikeStatus;
 import com.example.rowerytest.model.Rowery;
@@ -15,7 +16,12 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -50,7 +56,7 @@ public class WynajemService {
                 .orElseThrow(() -> new MissingRecordException("User id not found"));
 
         if(bike.getBikeStatus() != BikeStatus.AVAILABLE) {
-            throw new MissingRecordException("Bike is not available");
+            throw new RentalConflictException("Bike is not available");
         }
 
         Wynajem rental = new Wynajem();
@@ -62,5 +68,33 @@ public class WynajemService {
         Wynajem saveRental = wynajemRepository.save(rental);
         WynajemDto response = wynajemMapper.toDto(saveRental);
         return response;
+    }
+
+    public WynajemDto finishWynajem(long id) {
+        Wynajem rental = wynajemRepository.findForUpdate(id)
+                .orElseThrow(() -> new MissingRecordException("Wynajem id not found" + id));
+        if(rental.getEndTime() != null) {
+            throw new RentalConflictException("Rent is already closed");
+        }
+        LocalDateTime finishedAt = LocalDateTime.now(clock);
+        BigDecimal totalPrice = totalPrice(rental.getStartTime(),finishedAt,
+                rental.getPricePerHour());
+        rental.setEndTime(finishedAt);
+        rental.setTotalPrice(totalPrice);
+        rental.getRowery().setBikeStatus(BikeStatus.AVAILABLE);
+        return wynajemMapper.toDto(rental);
+    }
+
+    public static BigDecimal totalPrice(LocalDateTime start, LocalDateTime end, BigDecimal price) {
+        if(end.isBefore(start)) {
+            throw new RentalConflictException("End time cannot be before start time");
+        }
+        Duration duration = Duration.between(start, end);
+        long hours = duration.toHours();
+        if(duration.compareTo(Duration.ofHours(hours)) > 0) {
+            hours++;
+        }
+        hours = Math.max(1, hours);
+        return price.multiply(BigDecimal.valueOf(hours)).setScale(2, RoundingMode.HALF_UP);
     }
 }

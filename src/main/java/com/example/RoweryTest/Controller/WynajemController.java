@@ -22,9 +22,9 @@ public class WynajemController {
    @ResponseStatus(HttpStatus.CREATED)
     public WynajemDto startWynajem(@Valid @RequestBody StartWynajemRequest request) {
         return wynajem.startWynajem(request);
-    }/*
+    }
     @PostMapping("/{id}/finish")
     public WynajemDto finishWynajem(@PathVariable Long id) {
         return wynajem.finishWynajem(id);
-    } */
+    }
 }

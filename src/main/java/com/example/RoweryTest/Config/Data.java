@@ -29,7 +29,7 @@ public class Data implements CommandLineRunner {
             Rowery miejskibike = new Rowery();
             miejskibike.setId(miejskibike.getId());
             miejskibike.setTypRowerow(TypRowerow.MIEJSKI);
-            miejskibike.setBikeStatus(BikeStatus.AVAILABLE);
+            miejskibike.setBikeStatus(BikeStatus.BROKEN);
             miejskibike.setPricePerHour(new BigDecimal("20.00"));
             rowery.addRowery(miejskibike);
 
