@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 
 
 @RestController
@@ -26,5 +27,10 @@ public class WynajemController {
     @PostMapping("/{id}/finish")
     public WynajemDto finishWynajem(@PathVariable Long id) {
         return wynajem.finishWynajem(id);
+    }
+
+    @GetMapping
+    public List<WynajemDto> findWynajemByRenterId(@RequestParam Long renterId){
+       return wynajem.findWynajemByRenterId(renterId);
     }
 }

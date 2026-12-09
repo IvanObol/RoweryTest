@@ -5,12 +5,9 @@ import com.example.rowerytest.mapper.RoweryMapper;
 import com.example.rowerytest.model.Rowery;
 import com.example.rowerytest.service.RoweryService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,6 +60,19 @@ public class RoweryController {
     @GetMapping("/broken")
     public List<RoweryDto> getBrokenRowery() {
         List<Rowery> bikes = roweryService.getBrokenStatus();
+        List<RoweryDto> roweryDtos = new ArrayList<>();
+
+        for(Rowery rowery: bikes) {
+            roweryDtos.add(roweryMapper.toDto(rowery));
+        }
+        return roweryDtos;
+    }
+
+    @GetMapping("/price")
+
+    public List<RoweryDto> getRoweryMaxPrice(@RequestParam BigDecimal price) {
+
+        List<Rowery> bikes = roweryService.getAllByPricePerHourLessThanEqual(price);
         List<RoweryDto> roweryDtos = new ArrayList<>();
 
         for(Rowery rowery: bikes) {

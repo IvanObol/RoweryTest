@@ -24,3 +24,9 @@ POST http://localhost:8080/api/wynajem/3/finish
 GET http://localhost:8080/api/rowery/available
 ### Арендованные велосипеды
 GET http://localhost:8080/api/rowery/rented
+
+### История аренд пользователя
+GET http://localhost:8080/api/wynajem?renterId=1
+
+### История аренд пользователя
+GET http://localhost:8080/api/wynajem?renterId=9999

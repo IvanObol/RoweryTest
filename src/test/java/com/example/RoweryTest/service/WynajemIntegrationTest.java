@@ -2,6 +2,7 @@ package com.example.rowerytest.service;
 
 import com.example.rowerytest.dto.StartWynajemRequest;
 import com.example.rowerytest.dto.WynajemDto;
+import com.example.rowerytest.exception.MissingRecordException;
 import com.example.rowerytest.exception.RentalConflictException;
 import com.example.rowerytest.mapper.WynajemMapper;
 import com.example.rowerytest.model.BikeStatus;
@@ -110,5 +111,19 @@ public class WynajemIntegrationTest {
                 RentalConflictException.class,
                 () -> wynajemService.finishWynajem(StartedRental.getId())
         );
+
+
+
+    }
+    @Test
+    public void cannotFinishMissingRental() {
+        long missingRentalId = 1;
+
+        assertThrows(
+                MissingRecordException.class,
+                () -> wynajemService.finishWynajem(missingRentalId)
+        );
+
+
     }
 }

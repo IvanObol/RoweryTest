@@ -23,7 +23,9 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -96,5 +98,19 @@ public class WynajemService {
         }
         hours = Math.max(1, hours);
         return price.multiply(BigDecimal.valueOf(hours)).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public List<WynajemDto> findWynajemByRenterId(long renterId) {
+        User renter = userRepository.findById(renterId)
+                .orElseThrow(() -> new MissingRecordException("User id not found" + renterId));
+
+        List<Wynajem> rentals = wynajemRepository.findByRenter_Id(renterId);
+
+        List<WynajemDto> result = new ArrayList<>();
+
+        for(Wynajem rental : rentals) {
+            result.add(wynajemMapper.toDto(rental));
+        }
+        return result;
     }
 }

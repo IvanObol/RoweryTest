@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,4 +17,11 @@ public interface RoweryRepository extends JpaRepository<Rowery, Long> {
     @Query("select i from Rowery i where i.id = :id")
     Optional<Rowery> findForUpdate(@Param("id") long id);
     List<Rowery> findAllByBikeStatus(BikeStatus bikeStatus);
+
+    List<Rowery> findAllByPricePerHourLessThanEqual(BigDecimal price);
 }
+
+
+
+
+
